@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacky Faith A. Bensi | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Coquette palette (user-provided colors + warm accents) */
+            --rose-quartz: #F9CBD6; /* soft rose */
+            --blush: #F2AFBC; /* blush */
+            --red-wine: #9E182B; /* deep accent */
+            --oat-milk: #F2E0D2; /* warm neutral */
+            --primary: #FF8BC0; /* warm pink primary */
+            --secondary: var(--blush);
+            --accent: #FFDDF0;
+            --dark: #9E182B;
+            --light: #FF9BCF; /* page background (richer pink)") */
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: var(--dark);
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: 0.15px;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-bg {
+            /* darker pink overall background with stronger texture highlights */
+            background-color: var(--light);
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(255,77,166,0.14), transparent 18%),
+                radial-gradient(circle at 85% 85%, rgba(255,120,160,0.12), transparent 22%),
+                linear-gradient(180deg, var(--light) 0%, #ffeaf5 60%);
+            background-repeat: no-repeat;
+        }
+
+        /* Decorative polka-dot overlay to add coquette texture */
+        .gradient-bg { position: relative; }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 14px 14px;
+            mix-blend-mode: overlay;
+            opacity: 0.75;
+        }
+
+        /* Tighter, cleaner paragraph/secondary text colors for readability */
+        .text-gray-600 { color: rgba(49,18,31,0.88) !important; }
+        .text-gray-500 { color: rgba(49,18,31,0.72) !important; }
+        .text-gray-400 { color: rgba(49,18,31,0.55) !important; }
+
+        /* Slightly bolder headings for clarity */
+        h1, h2, h3, h4 { letter-spacing: -0.2px; color: var(--dark); }
+
+        /* About section title: large, bold, gradient text (Red Wine -> Rich Pink) */
+        .about-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            text-align: center;
+            display: block;
+            color: #C2185B; /* deep rich pink */
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            font-family: 'Poppins', 'Playfair Display', sans-serif;
+        }
+
+        /* wrapper to center the about headline horizontally and vertically and give breathing room */
+        .about-header {
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            padding: 48px 0; /* ~40-60px vertical breathing room */
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Hobbies heading (Libre Baskerville, bold italic) */
+        .hobbies-heading {
+            font-family: 'Libre Baskerville', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--red-wine);
+            margin: 0 auto 0.5rem auto;
+        }
+
+        /* Hobby cards grid and card visuals */
+        .hobby-grid .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        .hobby-card { border-radius: 12px; overflow: hidden; transition: transform .28s ease, box-shadow .28s ease; background: linear-gradient(180deg, rgba(255,245,243,0.9), rgba(255,235,240,0.95)); }
+        .hobby-card:focus-within, .hobby-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(231,84,128,0.12); }
+        .hobby-image { display:block; width:100%; height:220px; object-fit:cover; transition: transform .32s ease, box-shadow .32s ease; }
+        .hobby-card:hover .hobby-image, .hobby-card:focus-within .hobby-image { transform: translateY(-8px) scale(1.02); box-shadow: 0 28px 48px rgba(231,84,128,0.20); }
+        .hobby-card .p-4 { background: var(--oat-milk); }
+
+        @media (min-width: 769px) {
+            .hobby-grid .grid { grid-template-columns: repeat(3, 1fr); }
+            .about-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    /* small utility for dark text (used in several places) */
+    .text-dark { color: var(--dark); }
+
+    /* nav-pink link readability */
+    .nav-pink .nav-link, .nav-pink .nav-link:hover { color: var(--dark); }
+        
+        .text-primary {
+            color: var(--primary);
+        }
+        
+        .bg-primary {
+            background-color: var(--primary);
+        }
+        
+        .text-secondary {
+            color: var(--secondary);
+        }
+        
+        .bg-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .text-accent {
+            color: var(--accent);
+        }
+        
+        .bg-accent {
+            background-color: var(--accent);
+        }
+        
+        .hero-bg {
+            /* smooth soft-to-rich pink gradient for the hero section (light -> rich pink) */
+            background: linear-gradient(180deg, #F9CBD6 0%, #E75480 100%);
+            /* subtle layered radial highlights to keep the gradient elegant and textured */
+            background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06), transparent 18%), radial-gradient(circle at 85% 85%, rgba(255,255,255,0.04), transparent 22%), linear-gradient(180deg, #F9CBD6 0%, #E75480 100%);
+            background-blend-mode: overlay;
+            color: #fff; /* default hero text color */
+        }
+
+    /* Ensure text inside hero is readable (override utility classes) */
+    .hero-bg h1, .hero-bg h2, .hero-bg p, .hero-bg a { color: #FFFFFF !important; }
+    /* slight warm-beige tint for secondary text where used */
+    .hero-bg .text-gray-600 { color: rgba(255,250,248,0.96) !important; }
+    .hero-bg .text-gray-500 { color: rgba(255,250,248,0.90) !important; }
+
+        /* Hero name: use a very light off-white for optimal contrast and a soft glow */
+        .hero-bg .hero-name {
+            color: #FFF8F6 !important; /* warm off-white */
+            font-weight: 800;
+            /* layered soft glow to keep name legible over the gradient */
+            text-shadow: 0 8px 28px rgba(255,240,245,0.78), 0 2px 10px rgba(231,84,128,0.08);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-text-stroke: 0.3px rgba(255,255,255,0.06);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4da6 0%, #ff1e8c 100%);
+            transition: all 0.28s cubic-bezier(.2,.9,.3,1);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 12px 36px rgba(231,84,128,0.20);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 28px 48px rgba(231,84,128,0.22);
+        }
+
+        /* stronger nav and footer helper classes (pink theme) */
+        .nav-pink { background: linear-gradient(180deg, rgba(255,235,244,0.95), rgba(255,245,250,0.9)); backdrop-filter: blur(6px); }
+        .bg-dark { background: var(--dark); }
+
+        /* avatar frame polish */
+        .avatar-frame { display: inline-block; padding: 6px; border-radius: 9999px; box-shadow: 0 12px 30px rgba(255,30,140,0.08); }
+        .avatar-inner { border: 6px solid #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
+        /* Multimedia gallery styles */
+    .gallery-controls { display: flex; gap: .75rem; justify-content: center; margin-bottom: 1.25rem; }
+    /* Make filter buttons slightly translucent so they sit nicely on the new multimedia gradient */
+    .filter-btn { padding: .5rem 1rem; border-radius: .75rem; border: 1px solid rgba(45,48,71,0.08); background: rgba(255,255,255,0.95); cursor: pointer; transition: all .18s ease; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-color: transparent; box-shadow: 0 8px 20px rgba(139,95,191,0.12); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(1, minmax(0,1fr)); gap: 1rem; }
+        @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 1rem; cursor: pointer; }
+        .gallery-thumb { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .media-badge { position: absolute; left: .75rem; top: .75rem; background: linear-gradient(90deg,var(--primary),var(--secondary)); color: white; padding: .25rem .5rem; border-radius: .5rem; font-size: .75rem; box-shadow: 0 8px 18px rgba(255,77,166,0.12); }
+
+        /* Multimedia section background: soft vertical gradient (very light pink -> light pink) */
+        .multimedia-section {
+            /* Soft subtle gradient (top -> bottom) per user request */
+            background: linear-gradient(180deg, #FFF0F5 0%, #FFD6E0 100%);
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            /* keep the same padding so layout is unchanged */
+            padding: 3.5rem 1rem;
+        }
+
+        /* Gallery card visuals: thin alternating hot/rich pink borders, rounded corners, hover glow & elevation */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 2px solid transparent;
+            transition: transform .28s ease, box-shadow .28s ease, border-color .18s ease;
+            background-clip: padding-box;
+        }
+        /* alternate border colors for elegance */
+        .gallery-grid .gallery-item:nth-child(odd) { border-color: #FF5FA2; }
+        .gallery-grid .gallery-item:nth-child(even) { border-color: #C71585; }
+
+        .gallery-item:hover, .gallery-item:focus-within {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 48px rgba(255,95,162,0.12), 0 6px 18px rgba(199,21,133,0.06);
+        }
+
+        /* Make thumbnails respect the new rounded corners and prevent overflow */
+        .gallery-thumb { border-radius: 16px; display:block; }
+
+        /* Use the existing fade-in observer by default for gallery items; they will become visible when scrolled into view */
+        .gallery-item.fade-in { opacity: 0; transform: translateY(12px); transition: transform .6s cubic-bezier(.2,.9,.3,1), opacity .45s ease; }
+        .gallery-item.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Modal / lightbox */
+        .media-modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.7); z-index: 60; }
+        .media-modal.open { display: flex; }
+        .media-modal .content { width: 95%; max-width: 1100px; background: transparent; outline: none; }
+        .media-modal .viewer { position: relative; border-radius: .75rem; overflow: hidden; background: #000; }
+        /* Modal images/videos: show at natural/full size up to viewport limits without stretching */
+        .media-modal img, .media-modal video {
+            display: block;
+            margin: 0 auto;
+            width: auto; /* let natural width prevail */
+            height: auto; /* keep aspect ratio */
+            max-width: 90vw; /* constrain to viewport width */
+            max-height: 90vh; /* constrain to viewport height */
+        }
+        .modal-close, .modal-prev, .modal-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.08); border: none; color: white; padding: .5rem .75rem; border-radius: .5rem; cursor: pointer; }
+        .modal-close { right: .5rem; top: .5rem; transform: none; }
+        .modal-prev { left: .5rem; }
+        .modal-next { right: .5rem; }
+        .modal-caption { color: #fff; padding: .75rem; font-size: .95rem; }
+        /* About card (pink, coquette) */
+        .about-card {
+            background: linear-gradient(180deg, rgba(255, 237, 246, 0.9), rgba(255, 218, 237, 0.85));
+            border: 1px solid rgba(255,77,166,0.08);
+            color: var(--dark);
+        }
+
+        /* About section background: soft pastel that complements hero & portfolio
+           - Using light pink (#FFE6EB) as the primary background for a cohesive coquette theme
+           - Gentle vertical overlay and inner highlight to add depth while keeping text contrast
+           - Keeps existing spacing, typography and animations unchanged */
+        .about-section {
+            /* Diagonal coquette gradient: softer connection to hero (very light pastel -> soft hero pink) */
+            background: linear-gradient(120deg, #FFE4EC 0%, #F8AFCB 100%);
+            /* ensure section fills fully and blends softly with adjacent areas */
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 1px 8px rgba(158,24,43,0.02);
+        }
+
+        /* Make the About header sit closer to the image (approx 20-30px) */
+        .about-header { margin-bottom: 24px !important; }
+
+        .hobby-box {
+            /* darker, richer pink for hobby/pet cards */
+            background: linear-gradient(180deg, rgba(255,220,235,0.98), rgba(255,190,220,0.95));
+            border: 1px solid rgba(255,30,140,0.12);
+            box-shadow: 0 10px 30px rgba(255,30,140,0.06);
+        }
+
+        /* Stronger pink tags for portfolio */
+        .project-tag {
+            background: linear-gradient(90deg, #ff2f87 0%, #ff1e8c 100%);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(255,30,140,0.12);
+        }
+
+        /* Polaroid / paper texture + ribbon mini */
+        .polaroid-frame {
+            background: linear-gradient(180deg, #fff 0%, #fff 100%);
+            border-radius: 12px;
+            transform: rotate(-4deg);
+            transition: transform 300ms ease, box-shadow 300ms ease;
+            box-shadow: 0 14px 30px rgba(74,35,51,0.06);
+            border: 1px solid rgba(0,0,0,0.03);
+            overflow: visible;
+        }
+        .polaroid-frame:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 0 20px 40px rgba(74,35,51,0.08); }
+        .polaroid-img img { display:block; width:16rem; height:16rem; object-fit:cover; border-radius:12px; 
+            /* soft themed border and dreamy glow for About photo */
+            border: 7px solid var(--blush);
+            box-shadow: 0 18px 40px rgba(249,203,214,0.14), 0 2px 8px rgba(0,0,0,0.04);
+            transition: box-shadow .28s ease, transform .28s ease;
+        }
+        .ribbon-mini { background: linear-gradient(90deg,var(--primary),var(--secondary)); color: white; padding: .25rem .6rem; border-radius: 999px; font-weight:600; box-shadow: 0 8px 18px rgba(255,30,140,0.08); }
+
+        /* Subtle paper grain texture for polaroid and bio panel */
+        .polaroid-frame, .about-card {
+            background-image: linear-gradient(transparent, transparent), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.04' fill='%23fff'/></svg>");
+            background-blend-mode: overlay;
+        }
+
+        /* About photo frame that matches the bio panel background for cohesion */
+        .about-photo-frame {
+            background: linear-gradient(180deg, rgba(242,224,210,0.95), rgba(249,203,214,0.95));
+            border: 1px solid rgba(255,182,193,0.6); /* thin pink border */
+            border-radius: 18px;
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 44px rgba(255,182,193,0.10);
+            overflow: hidden;
+            /* allow slightly wider horizontal image while keeping centered */
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .about-photo-frame img {
+            /* horizontal / landscape orientation */
+            width: 520px;
+            max-width: 92%;
+            height: 320px;
+            object-fit: cover;
+            border: 6px solid rgba(255,182,193,0.95); /* slightly thicker pink border */
+            border-radius: 18px; /* rounded corners for a soft coquette look */
+            /* soft pink glow + thin ring */
+            box-shadow: 0 22px 56px rgba(255,95,162,0.12), 0 0 0 8px rgba(255,95,162,0.04);
+            display: block;
+            transition: transform .36s ease, box-shadow .36s ease, filter .28s ease;
+            will-change: transform, box-shadow, filter;
+        }
+
+    /* Ensure About is stacked with the image on top and centered */
+    .about-top { display:flex; flex-direction:column; align-items:center; gap:24px; }
+        .about-photo { display:flex; justify-content:center; width:100%; }
+        .about-bio { width:100%; }
+        .about-bio .bio-panel { margin: 0 auto; text-align:center; background: linear-gradient(180deg, rgba(242,224,210,0.95), rgba(249,203,214,0.95)); }
+
+        /* Ribbon-mini sparkle on hover */
+        .ribbon-mini { position: relative; overflow: visible; }
+        .ribbon-mini::after {
+            content: '';
+            position: absolute;
+            left: -6px; top: -6px; right: -6px; bottom: -6px;
+            background: radial-gradient(circle at 25% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.0) 20%);
+            opacity: 0; transform: scale(0.9); transition: opacity .28s ease, transform .28s ease;
+            border-radius: 999px;
+        }
+        .ribbon-mini:hover::after { opacity: 1; transform: scale(1); }
+
+        /* Button breathing glow */
+        @keyframes breathe { 0% { box-shadow: 0 6px 18px rgba(255,77,166,0.12); } 50% { box-shadow: 0 12px 30px rgba(255,77,166,0.18); } 100% { box-shadow: 0 6px 18px rgba(255,77,166,0.12); } }
+        .btn-primary { animation: breathe 6s ease-in-out infinite; }
+
+        /* Photo placeholder & controls for hobbies/pets */
+    .photo-placeholder { width:100%; height:120px; background: linear-gradient(180deg, rgba(255,230,245,0.97), rgba(255,200,230,0.98)); border:1px dashed rgba(255,30,140,0.18); border-radius:8px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+        .photo-placeholder img { width:100%; height:100%; object-fit:cover; display:block; }
+        .photo-controls { position:absolute; right:8px; bottom:8px; display:flex; gap:8px; }
+        .photo-btn { background: rgba(255,77,166,0.9); color:white; padding:.35rem .6rem; border-radius:999px; font-size:.8rem; border:none; cursor:pointer; }
+        .photo-btn.ghost { background: rgba(255,255,255,0.85); color: var(--primary); border:1px solid rgba(255,77,166,0.12); }
+
+        /* Lace decorative SVG under headings */
+        .lace-wrap { display:flex; justify-content:center; margin-top: .75rem; }
+        .lace-svg { width: 180px; height: 18px; opacity: 0.9; }
+        .lace-svg path { fill: var(--secondary); }
+
+        /* Responsive polish */
+        .bio-panel { max-width: 100%; }
+        .about-grid .bio-panel { min-height: 100%; }
+        @media (max-width: 768px) {
+            .polaroid-img img { width:12rem; height:12rem; }
+            .bio-panel { padding: 1.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .polaroid-frame { transform: rotate(0); }
+            .about-top { display:grid; grid-template-columns: 1fr; gap:1rem; }
+            .cards-grid { grid-template-columns: repeat(1,1fr) !important; }
+        }
+
+        /* Force stacked layout for About: photo above bio, centered text and balanced spacing */
+        .about-top { display:flex; flex-direction:column; align-items:center; gap:24px; }
+        .about-photo { display:flex; flex-direction:column; align-items:center; }
+        .about-photo-frame { margin-bottom: 0; }
+        .about-bio .bio-panel { text-align: center; margin-top: 6px; }
+        /* ensure consistent spacing between photo and text ~20-30px */
+        .about-photo + .about-bio { margin-top: 22px; }
+
+        /* Larger screens: two-column top row and three-card layout below */
+        @media (min-width: 769px) {
+            .about-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-top { display:grid; grid-template-columns: 1fr 1fr; align-items:start; gap:2rem; }
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+            .about-cards { grid-column: 1 / -1; }
+            .about-photo .polaroid-img img { width:100%; height:100%; max-height:420px; object-fit:cover; 
+                border-radius:12px; border:7px solid var(--blush); box-shadow: 0 18px 40px rgba(249,203,214,0.14), 0 2px 8px rgba(0,0,0,0.04); }
+        }
+
+        /* Ensure hobby cards stack on narrow screens even if inline styles are present */
+        @media (max-width: 768px) {
+            .hobby-grid .grid { grid-template-columns: 1fr !important; }
+        }
+
+        /* Card visuals */
+        .card { box-shadow: 0 10px 24px rgba(158,24,43,0.06); }
+        .about-card { background: linear-gradient(180deg, rgba(242,224,210,0.95), rgba(249,203,214,0.95)); border: 1px solid rgba(158,24,43,0.06); }
+        .hobby-box { background: linear-gradient(180deg, rgba(249,203,214,0.98), rgba(242,175,188,0.96)); border: 1px solid rgba(158,24,43,0.08); }
+        .about-grid h4 { color: var(--red-wine); }
+
+    /* FORCE stacked About layout (image above text) and ensure bio is not too narrow */
+    .about-grid { grid-template-columns: 1fr !important; }
+    .about-top { display:flex !important; flex-direction:column !important; align-items:center !important; gap:24px !important; }
+        .about-photo { width:100%; display:flex; justify-content:center; }
+    .about-photo-frame { max-width: 560px; margin: 0 auto; padding: .75rem; border-radius: 18px; }
+    .about-photo-frame img { width: 520px; max-width: 90%; height: 320px; border-radius: 18px; border: 6px solid rgba(255,182,193,0.95); box-shadow: 0 22px 56px rgba(255,95,162,0.12), 0 0 0 8px rgba(255,95,162,0.04); transition: transform .36s ease, box-shadow .36s ease; }
+
+        /* Hover/interaction for the About image: elevate, scale, intensify glow */
+        .about-photo-frame:hover img, .about-photo-frame:focus-within img {
+            transform: translateY(-12px) scale(1.04);
+            box-shadow: 0 48px 110px rgba(255,95,162,0.26), 0 0 0 16px rgba(255,95,162,0.06);
+            filter: saturate(1.06) brightness(1.02);
+        }
+
+        .about-bio { width:100%; display:flex; justify-content:center; }
+        .about-bio .bio-panel { max-width: 820px; width: 100%; padding: 1.6rem 1.25rem; text-align: center; margin: 0 auto; background: linear-gradient(180deg, rgba(242,224,210,0.95), rgba(249,203,214,0.95)); }
+
+        /* spacing between image and text ~30-40px (gap handled by .about-top) */
+        @media (min-width: 1024px) {
+            .about-photo-frame img { width: 520px; max-width: 64%; height: 320px; }
+            .about-bio .bio-panel { padding: 2rem 2.25rem; }
+        }
+
+            /* Portfolio section: refined vertical gradient and tighter card sizing */
+            .portfolio-section {
+                /* vertical gradient: light -> rich -> hot pink */
+                background: linear-gradient(180deg, #FDE2E4 0%, #F9A7B0 52%, #FF5FA2 100%);
+                padding: 3.5rem 1rem;
+                width: 100%;
+            }
+
+            .portfolio-title {
+                font-family: 'Playfair Display', serif;
+                font-weight: 800;
+                font-size: 2.25rem;
+                line-height: 1.02;
+                text-align: center;
+                color: var(--red-wine);
+                margin-bottom: .4rem;
+                letter-spacing: -0.6px;
+            }
+
+            .portfolio-subline {
+                font-family: 'Libre Baskerville', serif;
+                font-style: italic;
+                font-weight: 400;
+                font-size: 1rem;
+                text-align: center;
+                color: rgba(49,18,31,0.86);
+                max-width: 56ch;
+                margin: 0 auto 1rem auto;
+            }
+
+            /* Alternating project rows (compact) */
+            .project-list { display: flex; flex-direction: column; gap: 1.75rem; align-items: center; }
+            .project-row {
+                display: flex; gap: 1rem; align-items: center; border-radius: 1rem; overflow: hidden; transition: transform .32s ease, box-shadow .32s ease; padding: .5rem;
+                max-width: 880px; margin: 0 auto; background: transparent;
+            }
+            .project-row.row-reverse { flex-direction: row-reverse; }
+
+            /* Balanced proportions: square image at ~38% width, content at ~62% (more compact) */
+            .project-media { flex: 0 0 38%; max-width: 38%; }
+            .project-media img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 18px; }
+            .project-content { flex: 1 1 62%; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,250,250,0.99)); padding: .7rem .9rem; display:flex; flex-direction:column; justify-content:center; border-radius: 12px; }
+            .project-content h3 { font-size: 1.15rem; margin-bottom: .35rem; color: var(--red-wine); }
+
+            /* Hover / focus elevation with soft hot-pink glow */
+            .project-row:hover, .project-row:focus-within { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(255,95,162,0.12); }
+            .project-row:hover .project-media img, .project-row:focus-within .project-media img { box-shadow: 0 16px 40px rgba(255,95,162,0.16); transform: scale(1.01); }
+
+            /* Slide-in animations from left/right (reused visible toggle) */
+            .slide-in-left { opacity: 0; transform: translateX(-28px); transition: transform .64s cubic-bezier(.2,.9,.3,1), opacity .45s ease; }
+            .slide-in-right { opacity: 0; transform: translateX(28px); transition: transform .64s cubic-bezier(.2,.9,.3,1), opacity .45s ease; }
+            .slide-in-left.visible, .slide-in-right.visible { opacity: 1; transform: translateX(0); }
+
+            /* Responsive: stack rows on small screens and keep images square and responsive */
+            @media (max-width: 768px) {
+                .project-row, .project-row.row-reverse { flex-direction: column; }
+                .project-media { flex: 0 0 auto; max-width: 100%; width: 100%; }
+                .project-media img { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 14px; }
+                .project-content { width: 100%; padding: .9rem; margin-top: .6rem; }
+                .portfolio-section { padding: 2rem 1rem; }
+                .portfolio-title { font-size: 1.7rem; }
+            }
+
+    /* Card-media hover: lift and warm pink glow */
+    .card-media img { transition: transform .28s ease, box-shadow .28s ease; }
+    .card:hover .card-media img { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(231,84,128,0.22); }
+
+        /* Staggered reveal for about-grid columns and small cards */
+        .about-grid > .fade-in { transition: all 600ms ease; }
+        .about-grid > .fade-in:nth-child(1).visible { transition-delay: 120ms; }
+        .about-grid > .fade-in:nth-child(2).visible { transition-delay: 240ms; }
+        .about-grid > .fade-in:nth-child(3).visible { transition-delay: 360ms; }
+
+        /* small cards inside right column reveal when parent becomes visible */
+        .about-grid > div:nth-child(3) .small-card { opacity: 0; transform: translateY(10px); transition: all 520ms ease; }
+        .about-grid > div:nth-child(3).visible .small-card:nth-child(1) { opacity:1; transform:none; transition-delay: 140ms; }
+        .about-grid > div:nth-child(3).visible .small-card:nth-child(2) { opacity:1; transform:none; transition-delay: 260ms; }
+        .about-grid > div:nth-child(3).visible .small-card:nth-child(3) { opacity:1; transform:none; transition-delay: 380ms; }
+
+        /* Contact section styles */
+        .contact-section {
+            /* 120deg warm pastel -> hot pink gradient for a smooth, elegant coquette feel */
+            background: linear-gradient(120deg, #FFD1DC 0%, #FF69B4 100%);
+            padding: 3.5rem 1rem;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+        }
+
+        .contact-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--red-wine);
+            font-size: 2.6rem; /* slightly larger and bolder for emphasis */
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: .5rem;
+            letter-spacing: -0.6px;
+            line-height: 1.02;
+        }
+
+        .contact-card {
+            background: #fff;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,190,215,0.6);
+            box-shadow: 0 10px 30px rgba(255,150,190,0.06);
+            transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s cubic-bezier(.2,.9,.3,1);
+            will-change: transform, box-shadow;
+        }
+        .contact-card:hover, .contact-card:focus-within { transform: translateY(-8px); box-shadow: 0 36px 72px rgba(255,105,180,0.14); }
+
+        /* Inputs inside contact cards: rounded, soft pink outlines and glow on focus */
+        .contact-card input[type="text"],
+        .contact-card input[type="email"],
+        .contact-card textarea {
+            width: 100%;
+            padding: .75rem .9rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,200,220,0.6);
+            background: #fff;
+            transition: box-shadow .18s ease, border-color .18s ease;
+        }
+        .contact-card input:focus, .contact-card textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(255,95,162,0.12);
+        }
+
+        /* Send button (contact) — gradient from hot pink -> light pink with scale on hover */
+        .send-btn {
+            background: linear-gradient(135deg, #FF5FA2 0%, #FFD6E0 100%);
+            border: none;
+            box-shadow: 0 12px 30px rgba(255,95,162,0.12);
+            transition: transform .18s ease, box-shadow .18s ease, opacity .12s ease;
+        }
+        .send-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 30px 60px rgba(255,95,162,0.18); }
+
+        /* Social icons: brighten + enlarge slightly on hover */
+        .social-icon { transition: transform .16s ease, color .16s ease, filter .16s ease; }
+        .social-icon:hover { transform: scale(1.08); filter: brightness(1.15); }
+        .social-icon:hover i { color: #FF2F87 !important; }
+        /* Footer: solid light pink with deep wine text and centered layout per latest request */
+        .footer-coquette {
+            background: #FFE6EE; /* solid very light pink */
+            color: #8B1E3F; /* deep wine red for text */
+            padding-top: 36px; padding-bottom: 36px; /* ~30-40px */
+            text-align: center;
+        }
+
+        .footer-coquette .container { max-width: 1100px; }
+
+        /* Site name: serif, bold, slightly larger and centered at the top */
+        .footer-coquette .site-name {
+            font-family: 'Playfair Display', serif;
+            color: #8B1E3F; /* deep wine */
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.2px;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .footer-coquette .site-dot { color: #8B1E3F; }
+
+        /* Navigation links: deep wine, medium weight, underline/brighten on hover */
+        .footer-coquette .footer-links { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center; margin-top:6px; }
+        .footer-coquette .footer-links a { color: #8B1E3F; text-decoration: none; font-weight: 500; transition: color .14s ease, text-decoration .14s ease, transform .12s ease; padding: .25rem .5rem; }
+        .footer-coquette .footer-links a:hover { color: #A1224A; text-decoration: underline; transform: translateY(-1px); }
+
+        /* Copyright and subtext: readable font, medium weight */
+        .footer-coquette .footer-copy { color: #8B1E3F; opacity: 0.95; margin-top: 12px; font-weight: 500; }
+
+        /* Social icons: deep wine by default, brighten on hover */
+        .footer-coquette .footer-social a { color: #8B1E3F; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:999px; transition: color .16s ease, transform .16s ease; }
+        .footer-coquette .footer-social a i { color: #8B1E3F; font-size: 1.05rem; }
+        .footer-coquette .footer-social a:hover { color: #A1224A; transform: translateY(-3px) scale(1.04); }
+        .footer-coquette .footer-social a:hover i { color: #A1224A !important; }
+
+        /* Keep layout stacked/centered on small screens; still centered on large screens */
+        @media (min-width: 768px) {
+            .footer-coquette .footer-links { gap:1.25rem; }
+            .footer-coquette .footer-copy { margin-top: 14px; }
+        }
+    </style>
+    <!-- Skills section styles (added) -->
+    <style>
+        /* Skills & Expertise section */
+        .skills-section {
+            background: linear-gradient(180deg, #FFF6F8 0%, #FFEFF4 100%);
+            padding: 3.5rem 1rem;
+        }
+
+        .skills-title {
+            font-family: 'Playfair Display', serif;
+            color: #9E182B;
+            font-weight: 800;
+            font-size: 2rem;
+            letter-spacing: -0.4px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .skill-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid rgba(255,182,193,0.45);
+            box-shadow: 0 12px 30px rgba(158,24,43,0.04);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: transform .32s cubic-bezier(.2,.9,.3,1), box-shadow .32s ease, filter .32s ease, opacity .32s ease;
+            will-change: transform, filter, opacity;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hover / active: elevate + pink glow */
+        .skill-card:hover, .skill-card.active {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(255,95,162,0.18);
+            z-index: 2;
+        }
+
+        /* When any card is active/hovered, dim & blur the siblings */
+        .skills-cards.has-active .skill-card:not(.active) {
+            filter: blur(2px) brightness(.86) saturate(.9);
+            opacity: 0.92;
+            transform: none;
+            pointer-events: none; /* prevent accidental hover interactions */
+        }
+
+        .skill-head { display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap; }
+        .skill-number, .skill-title { color: #9E182B; font-weight:700; font-family: 'Poppins', sans-serif; }
+        .skill-title { font-size: 1.05rem; }
+        .skill-desc { color: #CFAEB7; margin: 0; font-family: 'Poppins', sans-serif; }
+
+        @media (min-width: 768px) {
+            .skill-card { padding: 1.5rem; }
+            .skills-title { font-size:2.25rem; }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-pink py-4 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary">Jacky<span class="text-secondary">.</span></a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-gray-700 hover:text-primary">Home</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-primary">About</a>
+                <a href="#multimedia" class="nav-link text-gray-700 hover:text-primary">Multimedia</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-primary">Contact</a>
+            </div>
+            
+            <button class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 hero-bg">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">Hi, I'm <span class="hero-name">Jacky Faith A. Bensi</span></h1>
+                <h2 class="text-3xl md:text-3xl text-gray-600 mb-8">BSIT 3C STUDENT</h2>
+                <p class="text-gray-800 mb-12 max-w-lg">“I may not have everything figured out yet, but I have the heart to keep trying, the courage to grow, and the strength to rise each time I fall."</p>
+                <div class="flex space-x-4">
+                    <a href="#multimedia" class="btn-primary text-white px-6 py-3 rounded-full font-medium">View My Multimedia</a>
+                    <a href="#contact" class="border-2 border-primary text-primary px-6 py-3 rounded-full font-medium hover:bg-primary hover:text-white transition-all">Contact Me</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center fade-in">
+                <div class="relative w-180 h-180 md:w-200 md:h-200 floating">
+                    <div class="avatar-frame p-1 rounded-full bg-gradient-to-br from-primary to-secondary">
+                        <div class="avatar-inner w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden relative">
+                            <img id="heroAvatar" src="38b3556c-4b8b-478d-97ee-ed86b6f922dc.jpg" alt="Jacky Faith Bensi" class="w-full h-full object-cover rounded-full">
+                            <div class="ribbon" aria-hidden="true"><span class="ribbon-tail"></span><span class="ribbon-text">Designer</span></div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-4 -right-4 bg-white rounded-full p-4 shadow-lg">
+                        <div class="w-16 h-16 rounded-full bg-accent flex items-center justify-center">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <span class="bow" aria-hidden="true">
+                            <!-- small decorative fabric bow SVG to match coquette theme -->
+                            <svg width="44" height="36" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M22 18c6-8 12-12 16-12 4 0 6 6 0 12s-12 8-16 12c-4-4-10-6-16-12S6 6 10 6c4 0 10 4 12 12z" fill="#FF7BB0" opacity="0.95"/>
+                                <circle cx="22" cy="18" r="4" fill="#FF2F87" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (redesigned) -->
+    <section id="about" class="py-16 md:py-24 about-section">
+        <div class="container mx-auto px-6">
+            <div class="about-header mb-5 fade-in">
+                <h2 class="about-title">Learn More About Me</h2>
+                <div class="w-50 h-3 bg-gradient-to-r from-primary to-secondary mx-auto" aria-hidden="true"></div>
+            </div>
+
+            <!-- About grid: Row1 (photo | bio), Row2 (cards spanning) -->
+            <div class="about-grid grid gap-8">
+                <div class="about-top grid gap-6">
+                    <!-- Photo (col 1) -> cohesive frame matching bio panel -->
+                    <div class="about-photo fade-in">
+                        <div class="about-photo-frame">
+                            <img src="7cec8ca7-7906-4719-9b48-dd698ce25641.jpg" alt="About portrait" width="520" height="320">
+                        </div>
+                        <div class="mt-3 text-center" style="margin-top:.6rem;">
+                            <div class="ribbon-mini inline-block px-3 py-1 rounded-full">Name</div>
+                            <div class="text-sm text-gray-500 mt-2">Jacky Faith Bensi</div>
+                        </div>
+                    </div>
+
+                    <!-- Bio (col 2) -->
+                    <div class="about-bio fade-in">
+                        <div class="bio-panel p-8 rounded-2xl shadow-lg about-card">
+                            <h3 class="text-2xl font-bold mb-4">Hi — I'm Jacky</h3>
+                            <p class="mb-4">Hello!
+My name is Jacky Faith Bensi. I am 20 years old and currently living in Calawisan, Lapu-Lapu City, Cebu. I come from a loving and supportive family of five, and I always strive to make them proud in everything I do. I enjoy learning new things and taking on challenges with a positive mindset.
+</p>
+                            <p class="mb-4">During my free time, I enjoy painting and crocheting, especially when I’m feeling bored—it’s a fun and relaxing way for me to unwind and express my creativity.
+
+One of my favorite quotes is: “Be kind to yourself. You’re going at your own pace.” It reminds me to stay patient with myself and to keep growing at my own speed.
+</p>
+                            <div class="flex gap-3 mt-4">
+                                <a href="#contact" class="btn-primary text-white px-5 py-2 rounded-full">Contact</a>
+                                <a href="#skills" class="border-2 border-primary text-primary px-5 py-2 rounded-full">Skills and Expertise</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: My Hobbies (three-card grid) -->
+                <div class="about-cards fade-in" style="width:100%;">
+                    <div class="text-center mb-6">
+                        <h3 class="hobbies-heading">My Hobbies</h3>
+                    </div>
+
+                    <div class="hobby-grid grid gap-6" style="grid-template-columns: 1fr;">
+                        <!-- Hobby cards: Crocheting, Arts, Playing with Pets -->
+                        <div class="grid gap-6" style="grid-template-columns: repeat(3,1fr);">
+                            <div class="card p-0 rounded-xl about-card hobby-card overflow-hidden">
+                                <img src="3f99bea6-1c30-4b73-95e2-09d59ea6395b.jpg" alt="Crocheting" class="hobby-image" style="width:100%;height:220px;object-fit:cover;display:block;">
+                                <div class="p-4 text-center bg-white">
+                                    <div class="font-bold text-lg">Crocheting</div>
+                                </div>
+                            </div>
+
+                            <div class="card p-0 rounded-xl about-card hobby-card overflow-hidden">
+                                <img src="aa06523c-1307-4fb8-9b6b-feb9b7f4f609.jpg" alt="Arts" class="hobby-image" style="width:100%;height:220px;object-fit:cover;display:block;">
+                                <div class="p-4 text-center bg-white">
+                                    <div class="font-bold text-lg">Arts</div>
+                                </div>
+                            </div>
+
+                            <div class="card p-0 rounded-xl about-card hobby-card overflow-hidden">
+                                <img src="f581b9a3-d4de-4ec6-8a54-bacfcbff93d6.jpg" alt="Playing with Pets" class="hobby-image" style="width:100%;height:220px;object-fit:cover;display:block;">
+                                <div class="p-4 text-center bg-white">
+                                    <div class="font-bold text-lg">Playing with Pets</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Expertise Section -->
+    <section id="skills" class="py-16 md:py-24 skills-section">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-8 fade-in">
+                <h2 class="skills-title">SKILLS AND EXPERTISE</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary to-secondary mx-auto" aria-hidden="true"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="skill-card fade-in">
+                    <div class="skill-head mb-2"><span class="skill-number">1.</span> <span class="skill-title">Responsive Website Design</span></div>
+                    <p class="skill-desc">Creating websites that look beautiful on all devices — phones, tablets, and desktops.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-head mb-2"><span class="skill-number">2.</span> <span class="skill-title">HTML &amp; CSS</span></div>
+                    <p class="skill-desc">Building the structure and design of your website.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-head mb-2"><span class="skill-number">3.</span> <span class="skill-title">JavaScript</span></div>
+                    <p class="skill-desc">Adding interactivity and dynamic effects to bring your site to life.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-head mb-2"><span class="skill-number">4.</span> <span class="skill-title">Adaptability</span></div>
+                    <p class="skill-desc">Quickly learning new tools, designs, and technologies to improve your skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section removed as requested -->
+
+    <!-- Contact Section -->
+    <!-- Multimedia Section -->
+    <section id="multimedia" class="py-16 md:py-24 multimedia-section">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-8 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Multimedia</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-4">Browse photos and videos from my work. Use the filter to view only Photos or only Videos, or view all.</p>
+            </div>
+
+            <div class="fade-in">
+                <div class="gallery-controls" role="tablist" aria-label="Multimedia filters">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-btn" data-filter="photo" aria-pressed="false">Photos</button>
+                    <button class="filter-btn" data-filter="video" aria-pressed="false">Videos</button>
+                </div>
+
+                <div class="gallery-grid" id="gallery">
+                    <!-- Item 1 - Photo -->
+                    <div class="gallery-item fade-in" data-type="photo" data-caption="Autobiography" data-index="0">
+                        <span class="media-badge">Photo</span>
+                        <img class="gallery-thumb" src="470eba38-20a5-455e-96a8-168bd92d991b.jpg" alt="Autobiography" loading="lazy">
+                    </div>
+
+                    <!-- Item 2 - Photo -->
+                    <div class="gallery-item fade-in" data-type="photo" data-caption="Wonders of Nature" data-index="1">
+                        <span class="media-badge">Photo</span>
+                        <img class="gallery-thumb" src="2039952d-f8cf-4426-bd0f-1969ae888918.jpg" alt="Wonders of Nature" loading="lazy">
+                    </div>
+
+                    <!-- Item 3 - Photo -->
+                    <div class="gallery-item fade-in" data-type="photo" data-caption="Photography" data-index="2">
+                        <span class="media-badge">Photo</span>
+                        <img class="gallery-thumb" src="f60ed63a-b62d-4061-958e-7b5aa8fa5128.jpg" alt="Photography" loading="lazy">
+                    </div>
+
+                    <!-- Item 4 - Photo -->
+                    <div class="gallery-item fade-in" data-type="photo" data-caption="Java-Script" data-index="3">
+                        <span class="media-badge">Photo</span>
+                        <img class="gallery-thumb" src="238360ea-3ce3-4d4e-85fe-22fdb4534edd.jpg" alt="Java-Script" loading="lazy">
+                    </div>
+
+                    <!-- Item 5 - Video -->
+                    <div class="gallery-item fade-in" data-type="video" data-src="c818b742-2bc5-4b0f-984d-aaa603f3c8ec.mp4" data-caption="Solo Video" data-index="4">
+                        <span class="media-badge">Video</span>
+                        <img class="gallery-thumb" src="e4212d29-2677-484d-ae9a-9f10b936ff36.jpg" alt="Solo Video" loading="lazy">
+                    </div>
+
+                    <!-- Item 6 - Video -->
+                    <div class="gallery-item fade-in" data-type="video" data-src="Vid1.mp4" data-caption="Advertisement" data-index="5">
+                        <span class="media-badge">Video</span>
+                        <img class="gallery-thumb" src="30ae4256-405f-4f40-ae3f-44e0fe7c3939.jpg" alt="Advertisement" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal / Lightbox -->
+        <div class="media-modal" id="mediaModal" aria-hidden="true" role="dialog" aria-modal="true">
+            <div class="content">
+                <div class="viewer">
+                    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+                    <button class="modal-prev" id="modalPrev" aria-label="Previous">◀</button>
+                    <button class="modal-next" id="modalNext" aria-label="Next">▶</button>
+                    <div id="modalMediaContainer"></div>
+                    <div class="modal-caption" id="modalCaption"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="py-16 md:py-24 contact-section">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="contact-title">Get In Touch</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-6">I'm always open to discussing new opportunities, creative projects, or just having a chat about design and technology.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2 fade-in">
+                    <div class="contact-card p-8 rounded-2xl">
+                        <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Your Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter subject">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Your Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary send-btn text-white px-8 py-3 rounded-lg font-medium w-full md:w-auto">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 fade-in">
+                    <div class="contact-card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Location</h4>
+                                    <p class="text-gray-600">Calawisan, Lapu-Lapu City, Cebu</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-secondary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Email</h4>
+                                    <p class="text-gray-600">bensijackyfaith@gmailm</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Phone</h4>
+                                    <p class="text-gray-600">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <h4 class="font-bold mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="social-icon w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-all">
+                                    <i class="fab fa-dribbble"></i>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all">
+                                    <i class="fab fa-behance"></i>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-coquette">
+        <div class="container mx-auto px-6 text-center">
+            <div class="footer-top">
+                <a href="#" class="site-name">Jacky<span class="site-dot">.</span></a>
+            </div>
+
+            <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+                <a href="#home" class="footer-link">Home</a>
+                <a href="#about" class="footer-link">About</a>
+                <a href="#portfolio" class="footer-link">Portfolio</a>
+                <a href="#contact" class="footer-link">Contact</a>
+            </nav>
+
+            <div class="footer-copy">
+                <p>&copy; 2025 <span style="font-weight:600">Jacky</span>. All rights reserved.</p>
+            </div>
+
+            <div class="footer-social" style="display:flex; gap:.5rem; justify-content:center; margin-top:.75rem">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+                <a href="#" aria-label="Behance"><i class="fab fa-behance"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations + Multimedia gallery functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate skill bars on scroll
+            const skillBars = document.querySelectorAll('.skill-progress');
+            // Fade in elements on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+
+                        // If it's a skill bar, animate the width
+                        if (entry.target.classList.contains('skill-progress')) {
+                            const width = entry.target.getAttribute('data-width');
+                            entry.target.style.width = width + '%';
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => observer.observe(el));
+            skillBars.forEach(el => observer.observe(el));
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Multimedia gallery
+            const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+            const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+            const modal = document.getElementById('mediaModal');
+            const modalContainer = document.getElementById('modalMediaContainer');
+            const modalCaption = document.getElementById('modalCaption');
+            const modalClose = document.getElementById('modalClose');
+            const modalPrev = document.getElementById('modalPrev');
+            const modalNext = document.getElementById('modalNext');
+            let currentIndex = -1;
+
+            function applyFilter(filter) {
+                galleryItems.forEach(item => {
+                    const type = item.getAttribute('data-type');
+                    if (filter === 'all' || filter === type) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const filter = this.getAttribute('data-filter');
+                    filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                    this.classList.add('active'); this.setAttribute('aria-pressed', 'true');
+                    applyFilter(filter);
+                });
+            });
+
+            function buildMediaNode(item) {
+                const type = item.getAttribute('data-type');
+                    if (type === 'photo') {
+                        const img = document.createElement('img');
+                        const thumb = item.querySelector('img');
+                        // prefer an explicit full-size URL when available (data-full), otherwise fall back to thumbnail src
+                        const fullSrc = item.getAttribute('data-full') || thumb.src;
+                        img.src = fullSrc;
+                        img.alt = thumb.alt || '';
+                        img.loading = 'eager';
+                        // ensure the modal shows the image at its natural aspect ratio without stretching,
+                        // but constrained to the viewport so it won't overflow.
+                        img.style.objectFit = 'contain';
+                        img.style.maxWidth = '90vw';
+                        img.style.maxHeight = '90vh';
+                        img.style.width = 'auto';
+                        img.style.height = 'auto';
+                        img.style.display = 'block';
+                        img.style.margin = '0 auto';
+                        return img;
+                    }
+
+                if (type === 'video') {
+                    const video = document.createElement('video');
+                    const src = item.getAttribute('data-src');
+                    video.src = src;
+                    video.controls = true;
+                    video.autoplay = false;
+                    video.playsInline = true;
+                    video.preload = 'metadata';
+                    return video;
+                }
+                return null;
+            }
+
+            function openModal(index) {
+                const item = galleryItems[index];
+                if (!item) return;
+                // clear existing
+                modalContainer.innerHTML = '';
+                const node = buildMediaNode(item);
+                if (!node) return;
+                modalContainer.appendChild(node);
+                const caption = item.getAttribute('data-caption') || '';
+                modalCaption.textContent = caption;
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                currentIndex = index;
+                // focus for accessibility
+                modalClose.focus();
+            }
+
+            function closeModal() {
+                // stop videos if any
+                const vids = modalContainer.querySelectorAll('video');
+                vids.forEach(v => { try { v.pause(); v.currentTime = 0; } catch (e) {} });
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                modalContainer.innerHTML = '';
+                currentIndex = -1;
+            }
+
+            function showPrev() { if (currentIndex > -1) openModal((currentIndex - 1 + galleryItems.length) % galleryItems.length); }
+            function showNext() { if (currentIndex > -1) openModal((currentIndex + 1) % galleryItems.length); }
+
+            // click handlers for gallery items
+            galleryItems.forEach((el, i) => {
+                el.addEventListener('click', () => openModal(i));
+                // keyboard accessibility: Enter/Space
+                el.tabIndex = 0;
+                el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(i); } });
+            });
+
+            // modal controls
+            modalClose.addEventListener('click', closeModal);
+            modalPrev.addEventListener('click', showPrev);
+            modalNext.addEventListener('click', showNext);
+
+            // click outside viewer to close
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (modal.classList.contains('open')) {
+                    if (e.key === 'Escape') closeModal();
+                    if (e.key === 'ArrowLeft') showPrev();
+                    if (e.key === 'ArrowRight') showNext();
+                }
+            });
+
+            // Initialize: show all
+            applyFilter('all');
+
+            // Skill cards interactive hover/dim behavior
+            (function() {
+                const skillCards = Array.from(document.querySelectorAll('.skill-card'));
+                // container that wraps the stack of skill cards (we used max-w-3xl wrapper)
+                const skillsCardsWrapper = document.querySelector('.max-w-3xl');
+                // fallback to section container
+                const skillsSection = document.querySelector('.skills-section');
+                const container = skillsCardsWrapper || (skillsSection && skillsSection.querySelector('.container')) || skillsSection;
+
+                if (!skillCards.length || !container) return;
+
+                // helper to clear all active states
+                function clearActive() {
+                    skillCards.forEach(c => c.classList.remove('active'));
+                    container.classList.remove('has-active');
+                }
+
+                // Desktop: mouseenter / mouseleave
+                skillCards.forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        card.classList.add('active');
+                        // add a class to the wrapper so siblings can be dimmed via CSS
+                        if (container.classList) container.classList.add('has-active');
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        card.classList.remove('active');
+                        if (container.classList) container.classList.remove('has-active');
+                    });
+
+                    // Touch / small devices: toggle on click/tap
+                    card.addEventListener('click', (e) => {
+                        // if the device doesn't support hover, treat clicks as toggles
+                        const isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+                        if (!isTouch) return; // desktop keep default hover behavior
+
+                        const wasActive = card.classList.contains('active');
+                        // clear first
+                        clearActive();
+                        if (!wasActive) {
+                            card.classList.add('active');
+                            if (container.classList) container.classList.add('has-active');
+                        }
+                        // prevent accidental propagation
+                        e.stopPropagation();
+                    });
+                });
+
+                // click outside to clear active on touch devices
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.skill-card')) {
+                        clearActive();
+                    }
+                });
+            })();
+
+            // Hobby / Pet uploads removed per user request — placeholders remain static
+        });
+    </script>
+</body>
+</html>
